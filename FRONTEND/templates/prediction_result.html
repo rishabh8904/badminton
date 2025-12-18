@@ -1,0 +1,319 @@
+{% extends "base.html" %}
+
+{% block title %}Prediction Result - Badminton Stroke Detection{% endblock %}
+
+{% block extra_css %}
+<style>
+    /* FULL-PAGE BACKGROUND */
+    .result-page {
+        min-height: 100vh;
+        background: url('{{ url_for("static", filename="images/results.jpg") }}') center/cover no-repeat fixed;
+        background-size: cover;
+        position: relative;
+        padding-top: 5rem;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    /* LIGHT overlay – keeps image sharp */
+    .result-page::before {
+        content: "";
+        position: absolute;
+        top: 0; left: 0; right: 0; bottom: 0;
+        background: rgba(0, 0, 0, 0.35);   /* Light veil */
+        z-index: 1;
+    }
+
+    .result-page > .container { position: relative; z-index: 2; }
+
+    /* Glass-morphism cards */
+    .glass-card {
+        background: rgba(255, 255, 255, 0.18);
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        border-radius: 18px;
+        box-shadow: 0 12px 40px rgba(0, 0, 0, 0.25);
+        color: #f8f9fa;
+        transition: transform 0.2s ease;
+    }
+
+    .glass-card:hover { transform: translateY(-4px); }
+
+    .glass-card .card-header {
+        background: linear-gradient(135deg, #198754, #157347);
+        border-bottom: none;
+        color: white;
+        font-weight: 600;
+        letter-spacing: 0.5px;
+        border-radius: 18px 18px 0 0;
+    }
+
+    h1, h2, h3, h4, h5, h6 { color: #ffffff !important; text-shadow: 0 1px 3px rgba(0,0,0,0.4); font-weight: 700; }
+    .text-muted { color: rgba(255,255,255,0.75) !important; }
+
+    .result-card { border-left: 5px solid #0d6efd; }
+
+    .confidence-bar {
+        height: 10px;
+        background: rgba(255,255,255,0.2);
+        border-radius: 5px;
+        overflow: hidden;
+    }
+
+    .confidence-fill {
+        height: 100%;
+        background: linear-gradient(90deg, #0dcaf0, #0d6efd);
+        transition: width 0.5s ease;
+    }
+
+    .stroke-demo {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        border-radius: 14px;
+        padding: 1.8rem;
+        text-align: center;
+        box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+    }
+
+    .stroke-demo img {
+        max-height: 160px;
+        border-radius: 10px;
+        box-shadow: 0 4px 16px rgba(0,0,0,0.4);
+    }
+
+    .stroke-demo h4 {
+        margin: 1rem 0 0.5rem;
+        font-weight: 700;
+        text-shadow: 0 1px 2px rgba(0,0,0,0.3);
+    }
+
+    .action-buttons .btn {
+        margin: 0 8px 8px 0;
+        font-weight: 600;
+        border-radius: 50px;
+        padding: 0.6rem 1.5rem;
+        transition: all 0.3s ease;
+    }
+
+    .btn-primary {
+        background: linear-gradient(45deg, #0d6efd, #0a58ca);
+        border: none;
+        box-shadow: 0 4px 12px rgba(13,110,253,0.4);
+    }
+
+    .btn-primary:hover {
+        background: linear-gradient(45deg, #0a58ca, #0946a6);
+        transform: translateY(-2px);
+        box-shadow: 0 6px 16px rgba(13,110,253,0.5);
+    }
+
+    .btn-outline-primary {
+        color: white;
+        border-color: rgba(255,255,255,0.5);
+        background: rgba(255,255,255,0.1);
+    }
+
+    .btn-outline-primary:hover {
+        background: rgba(255,255,255,0.25);
+        color: white;
+        border-color: white;
+        transform: translateY(-2px);
+    }
+
+    .breadcrumb {
+        background: rgba(255,255,255,0.1);
+        border-radius: 50px;
+        padding: 0.5rem 1rem;
+    }
+
+    .breadcrumb-item a,
+    .breadcrumb-item.active {
+        color: #fff;
+        font-weight: 500;
+    }
+
+    .breadcrumb-item a:hover { color: #0d6efd; }
+
+    .next-steps-card {
+        background: rgba(255,255,255,0.15);
+        border-radius: 16px;
+        padding: 2rem;
+        text-align: center;
+    }
+
+    .next-steps-card h6 {
+        font-weight: 700;
+        margin-bottom: 0.5rem;
+    }
+
+    .next-steps-card p {
+        font-size: 0.9rem;
+        margin-bottom: 1rem;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="result-page">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-10 mx-auto">
+
+                <!-- Breadcrumb -->
+                <nav aria-label="breadcrumb" class="mb-4">
+                    <ol class="breadcrumb">
+                        <li class="breadcrumb-item"><a href="{{ url_for('prediction') }}">Analysis</a></li>
+                        <li class="breadcrumb-item active">Results</li>
+                    </ol>
+                </nav>
+
+                <!-- Header -->
+                <div class="d-flex justify-content-between align-items-center mb-5 text-white">
+                    <div>
+                        <h1 class="display-5 fw-bold">Analysis Complete</h1>
+                        <p class="text-muted fs-5 mb-0">Your stroke has been identified with AI precision</p>
+                    </div>
+                    <div class="action-buttons">
+                        <a href="{{ url_for('prediction') }}" class="btn btn-outline-primary">
+                            New Analysis
+                        </a>
+                        <a href="{{ url_for('dashboard') }}" class="btn btn-primary">
+                            View Dashboard
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Main Results Card -->
+                <div class="card glass-card shadow-sm mb-5 result-card">
+                    <div class="card-header d-flex justify-content-between align-items-center">
+                        <h5 class="mb-0">Stroke Detection Results</h5>
+                        <span class="badge bg-light text-dark">Completed</span>
+                    </div>
+                    <div class="card-body">
+                        <div class="row align-items-center mb-4">
+                            <div class="col-md-6">
+                                <h3 class="text-capitalize text-primary">{{ result.prediction.replace('_', ' ') }}</h3>
+                                <p class="text-muted mb-0">Detected Stroke Type</p>
+                            </div>
+                            <div class="col-md-6 text-end">
+                                <h2 class="text-primary">{{ "%.1f"|format(result.confidence * 100) }}%</h2>
+                                <p class="text-muted mb-0">Confidence Level</p>
+                            </div>
+                        </div>
+
+                        <div class="confidence-visual mb-5">
+                            <div class="d-flex justify-content-between mb-2 text-white">
+                                <span>Confidence</span>
+                                <span>{{ "%.1f"|format(result.confidence * 100) }}%</span>
+                            </div>
+                            <div class="confidence-bar">
+                                <div class="confidence-fill" style="width: {{ result.confidence * 100 }}%"></div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <!-- Left: Info -->
+                            <div class="col-md-8">
+                                <h5 class="mb-3">About This Stroke</h5>
+                                <p class="mb-4">
+                                    {% if result.prediction == 'forehand_drive' %}
+                                    The forehand drive is an attacking shot played from the sides of the court when the shuttle is at a medium height. It's a flat, fast shot that travels parallel to the floor, making it difficult for opponents to intercept.
+                                    {% elif result.prediction == 'backhand_drive' %}
+                                    The backhand drive is an aggressive shot played with the back of the hand facing the net. It requires good technique and wrist action to generate power, often used when under pressure on the backhand side.
+                                    {% elif result.prediction == 'forehand_clear' %}
+                                    The forehand clear is a high, deep shot that sends the shuttle to the back of your opponent's court. It can be used defensively to regain position or to create attacking opportunities by pushing your opponent back.
+                                    {% elif result.prediction == 'forehand_lift' %}
+                                    The forehand lift is a defensive shot played underhand from the front of the court, sending the shuttle high and to the back of the opponent's court. It's used when you're under pressure at the net.
+                                    {% elif result.prediction == 'forehand_net_shot' %}
+                                    The forehand net shot is a delicate shot played from the frontcourt that just clears the net and falls sharply on the opponent's side. It requires excellent touch and control.
+                                    {% elif result.prediction == 'backhand_net_shot' %}
+                                    The backhand net shot is a precise shot played close to the net with the back of the hand facing forward, requiring excellent touch and control. It's used to outmaneuver opponents at the net.
+                                    {% endif %}
+                                </p>
+
+                                <h5 class="mb-3">Technique Tips</h5>
+                                <ul class="list-unstyled">
+                                    {% if result.prediction == 'forehand_drive' %}
+                                    <li>Keep your racket up and ready</li>
+                                    <li>Use a short, sharp swinging action</li>
+                                    <li>Contact the shuttle in front of your body</li>
+                                    <li>Follow through towards your target</li>
+                                    {% elif result.prediction == 'backhand_drive' %}
+                                    <li>Rotate your shoulders and hips</li>
+                                    <li>Use your wrist to generate power</li>
+                                    <li>Keep your grip firm but not tight</li>
+                                    <li>Recover quickly after the shot</li>
+                                    {% elif result.prediction == 'forehand_clear' %}
+                                    <li>Generate power from your legs and rotation</li>
+                                    <li>Make contact with the shuttle high and in front</li>
+                                    <li>Use a full, smooth swinging motion</li>
+                                    <li>Aim for depth rather than speed</li>
+                                    {% elif result.prediction == 'forehand_lift' %}
+                                    <li>Bend your knees and get low</li>
+                                    <li>Use a lifting motion from low to high</li>
+                                    <li>Control the shuttle with your fingers</li>
+                                    <li>Aim for the back tramlines</li>
+                                    {% elif result.prediction == 'forehand_net_shot' %}
+                                    <li>Use a gentle pushing action</li>
+                                    <li>Keep your racket head steady</li>
+                                    <li>Minimize backswing</li>
+                                    <li>Be ready for the return</li>
+                                    {% elif result.prediction == 'backhand_net_shot' %}
+                                    <li>Use your fingers for delicate control</li>
+                                    <li>Keep the shuttle as close to the net as possible</li>
+                                    <li>Use a short, controlled action</li>
+                                    <li>Recover quickly for the next shot</li>
+                                    {% endif %}
+                                </ul>
+                            </div>
+
+                            <!-- Right: Stroke Image -->
+                            <div class="col-md-4">
+                                <div class="stroke-demo">
+                                    {% set img_map = {
+                                        'forehand_drive': 'Forehand Drive.svg',
+                                        'backhand_drive': 'Backhand Drive.jpg',
+                                        'forehand_clear': 'Forehand Clear.jpg',
+                                        'forehand_lift': 'Forehand Lift.jpg',
+                                        'forehand_net_shot': 'Forehand Net Shot.jpg',
+                                        'backhand_net_shot': 'Backhand Net Shot.jpg'
+                                    } %}
+                                    {% set img_file = img_map.get(result.prediction, 'default.jpg') %}
+                                    <img src="{{ url_for('static', filename='images/' + img_file) }}"
+                                         alt="{{ result.prediction.replace('_', ' ') | title }}"
+                                         class="img-fluid mb-3">
+                                    <h4>{{ result.prediction.replace('_', ' ').title() }}</h4>
+                                    <p class="mb-0 fw-bold">Confidence: {{ "%.1f"|format(result.confidence * 100) }}%</p>
+                                </div>
+                                <div class="mt-3 text-center">
+                                    <small class="text-muted">
+                                        Saved to your analysis history
+                                    </small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Next Steps – 2 Columns Only -->
+                <div class="row g-4">
+                    <div class="col-md-6">
+                        <div class="next-steps-card glass-card">
+                            <h6>Analyze Another Video</h6>
+                            <p class="small text-muted">Upload a new clip to detect different strokes</p>
+                            <a href="{{ url_for('prediction') }}" class="btn btn-outline-primary btn-sm">New Analysis</a>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="next-steps-card glass-card">
+                            <h6>View Your History</h6>
+                            <p class="small text-muted">Track progress and compare past analyses</p>
+                            <a href="{{ url_for('dashboard') }}" class="btn btn-primary btn-sm">View Dashboard</a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

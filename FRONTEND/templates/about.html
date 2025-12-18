@@ -1,0 +1,147 @@
+{% extends "base.html" %}
+
+{% block title %}About - Badminton Stroke Detection{% endblock %}
+
+{% block content %}
+<!-- About Hero Section -->
+<section class="about-hero py-5 mt-5">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-8 mx-auto text-center">
+                <h1 class="display-4 fw-bold mb-4">About StrokeImpact</h1>
+                <p class="lead mb-4">Revolutionizing badminton training through cutting-edge artificial intelligence and computer vision technology.</p>
+                
+                <!-- SHUTTLECOCK IMAGE -->
+                <div class="about-hero-image mt-5 text-center">
+                    <img src="{{ url_for('static', filename='images/images.jpg') }}" 
+                         alt="Badminton Shuttlecock" 
+                         class="img-fluid rounded-circle shadow-lg shuttlecock-img">
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Mission Section -->
+<section class="mission-section py-5 bg-light">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-10 mx-auto">
+                <h2 class="section-title text-center mb-5">Our Mission</h2>
+                <div class="row">
+                    <div class="col-md-6 mb-4">
+                        <div class="mission-content p-4">
+                            <p class="mb-4">At StrokeImpact, we believe that every athlete deserves access to professional-level analysis to improve their performance. Our mission is to democratize sports analytics by making advanced AI technology accessible to players of all levels.</p>
+                            <p>By combining computer vision with deep learning, we've created a system that can accurately identify and classify badminton strokes from video footage, providing instant feedback that was once only available to elite athletes.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-6 mb-4">
+                        <div class="mission-visual text-center p-4">
+                            <i class="fas fa-bullseye fa-4x text-primary mb-3"></i>
+                            <h4>Precision Analysis</h4>
+                            <p class="text-muted">Advanced algorithms for accurate stroke detection</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Technology Section -->
+<section class="technology-section py-5">
+    <div class="container">
+        <h2 class="section-title text-center mb-5">Our Technology</h2>
+        <div class="row">
+            <div class="col-md-4 mb-4">
+                <div class="tech-card text-center h-100">
+                    <div class="tech-icon">
+                        <i class="fas fa-eye"></i>
+                    </div>
+                    <h3>Computer Vision</h3>
+                    <p>Our system uses advanced computer vision algorithms to extract key frames and movement patterns from your badminton videos with precision and accuracy.</p>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="tech-card text-center h-100">
+                    <div class="tech-icon">
+                        <i class="fas fa-network-wired"></i>
+                    </div>
+                    <h3>Deep Learning</h3>
+                    <p>We've trained a sophisticated convolutional neural network on thousands of badminton strokes to achieve industry-leading classification accuracy.</p>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="tech-card text-center h-100">
+                    <div class="tech-icon">
+                        <i class="fas fa-bolt"></i>
+                    </div>
+                    <h3>Real-time Processing</h3>
+                    <p>Our optimized pipeline delivers fast results, allowing you to get feedback on your technique in minutes, not hours, with our efficient processing system.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<!-- How It Works Section -->
+<section class="process-section py-5">
+    <div class="container">
+        <h2 class="section-title text-center mb-5">How It Works</h2>
+        <div class="row">
+            <div class="col-lg-10 mx-auto">
+                <div class="process-steps">
+                    <div class="row">
+                        <div class="col-md-4 mb-4">
+                            <div class="step-card text-center">
+                                <div class="step-number">1</div>
+                                <h4>Record & Upload</h4>
+                                <p>Record your badminton session and upload the video to our platform. Our system supports various video formats and qualities.</p>
+                            </div>
+                        </div>
+                        <div class="col-md-4 mb-4">
+                            <div class="step-card text-center">
+                                <div class="step-number">2</div>
+                                <h4>AI Analysis</h4>
+                                <p>Our advanced algorithms process each frame of your video, detecting and classifying strokes with high accuracy.</p>
+                            </div>
+                        </div>
+                        <div class="col-md-4 mb-4">
+                            <div class="step-card text-center">
+                                <div class="step-number">3</div>
+                                <h4>Get Results</h4>
+                                <p>Receive detailed analysis of your strokes with confidence scores and technique recommendations.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA Section -->
+<section class="cta-section py-5 bg-light">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8 mx-auto text-center">
+                <h2 class="mb-4">Ready to Elevate Your Badminton Game?</h2>
+                <p class="mb-4">Join players worldwide who are transforming their technique with AI-powered analysis</p>
+                {% if session.user_id %}
+                <a href="{{ url_for('prediction') }}" class="btn btn-primary btn-lg">
+                    <i class="fas fa-play-circle me-2"></i>Analyze Your Stroke
+                </a>
+                {% else %}
+                <a href="{{ url_for('register') }}" class="btn btn-primary btn-lg me-3">
+                    <i class="fas fa-user-plus me-2"></i>Get Started Free
+                </a>
+                <a href="{{ url_for('login') }}" class="btn btn-outline-primary btn-lg">
+                    <i class="fas fa-sign-in-alt me-2"></i>Login
+                </a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

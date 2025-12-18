@@ -1,0 +1,259 @@
+{% extends "base.html" %}
+{% block title %}Stroke Analysis - Badminton Stroke Detection{% endblock %}
+
+{% block extra_css %}
+<style>
+    /* FULL-PAGE BACKGROUND */
+    .prediction-page {
+        min-height: 100vh;
+        background: url('{{ url_for("static", filename="images/video page.jpg") }}') center/cover no-repeat fixed;
+        background-size: cover;
+        position: relative;
+        padding-top: 5rem;
+    }
+
+    /* Dark overlay */
+    .prediction-page::before {
+        content: "";
+        position: absolute;
+        top: 0; left: 0; right: 0; bottom: 0;
+        background: rgba(0, 0, 0, 0.6);
+        z-index: 1;
+    }
+
+    /* Content above overlay */
+    .prediction-page > .container {
+        position: relative;
+        z-index: 2;
+    }
+
+    /* Glass-morphism upload card */
+    .upload-card {
+        background: rgba(255, 255, 255, 0.15);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border: 1px solid rgba(255, 255, 255, 0.25);
+        border-radius: 16px;
+        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+        color: white;
+    }
+
+    .upload-card .card-header {
+        background: rgba(13, 110, 253, 0.95);
+        border-bottom: none;
+    }
+
+    .upload-card .form-text,
+    .upload-card .text-muted,
+    .upload-card p,
+    .upload-card h5,
+    .upload-card h4 {
+        color: rgba(255, 255, 255, 0.9) !important;
+    }
+
+    .upload-card input::placeholder {
+        color: rgba(255, 255, 255, 0.7);
+    }
+
+    /* Upload Area */
+    .upload-area {
+        border: 2px dashed rgba(255, 255, 255, 0.4);
+        border-radius: 12px;
+        padding: 3rem 2rem;
+        text-align: center;
+        background: rgba(255, 255, 255, 0.1);
+        transition: all 0.3s ease;
+        cursor: pointer;
+        color: white;
+    }
+
+    .upload-area:hover,
+    .upload-area.dragover {
+        border-color: #fff;
+        background: rgba(255, 255, 255, 0.2);
+    }
+
+    .upload-icon {
+        font-size: 4rem;
+        color: #fff;
+        margin-bottom: 1rem;
+    }
+
+    /* Video Preview */
+    .video-preview {
+        max-width: 100%;
+        border-radius: 12px;
+        background: rgba(0, 0, 0, 0.3);
+        min-height: 200px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #ddd;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .video-preview video {
+        border-radius: 10px;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+    }
+
+    /* Requirements */
+    .requirements-list {
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 12px;
+        padding: 1.5rem;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .requirements-list i {
+        color: #a0e7a0;
+    }
+
+    /* Breadcrumb */
+    .breadcrumb-item a,
+    .breadcrumb-item.active {
+        color: rgba(255, 255, 255, 0.9);
+    }
+
+    .text-white { color: white !important; }
+
+    /* Buttons */
+    .btn-outline-primary {
+        color: white;
+        border-color: rgba(255, 255, 255, 0.5);
+    }
+
+    .btn-outline-primary:hover {
+        background: rgba(255, 255, 255, 0.2);
+        border-color: white;
+        color: white;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<!-- FULL-PAGE WRAPPER -->
+<div class="prediction-page">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8 mx-auto">
+                <nav aria-label="breadcrumb" class="mb-4">
+                    <ol class="breadcrumb">
+                        <li class="breadcrumb-item active text-white">Analysis</li>
+                    </ol>
+                </nav>
+                
+                <div class="d-flex justify-content-between align-items-center mb-4 text-white">
+                    <div>
+                        <h1 class="h2">Stroke Analysis</h1>
+                        <p class="mb-0 opacity-90">Upload your badminton video to analyze your stroke technique</p>
+                    </div>
+                    <a href="{{ url_for('dashboard') }}" class="btn btn-outline-primary">
+                        <i class="fas fa-chart-bar me-2"></i>View Dashboard
+                    </a>
+                </div>
+                
+                <!-- Upload Card -->
+                <div class="card shadow-sm mb-4">
+                    <div class="card-header bg-primary text-white">
+                        <h5 class="mb-0"><i class="fas fa-upload me-2"></i>Upload Badminton Video</h5>
+                    </div>
+                    <div class="card-body">
+                        <form method="POST" action="{{ url_for('prediction') }}" enctype="multipart/form-data" id="upload-form">
+                            <div class="mb-3">
+                                <label for="video" class="form-label">Select Video File</label>
+                                <input class="form-control" type="file" id="video" name="video" accept="video/*" required>
+                                <div class="form-text">Supported formats: MP4, AVI, MOV, MKV. Maximum file size: 100MB</div>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <div class="video-preview mb-3 p-3 text-center" id="video-preview">
+                                    <div>
+                                        <i class="fas fa-video fa-3x mb-2"></i>
+                                        <p>Video preview will appear here</p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <button type="submit" class="btn btn-primary w-100 py-2" id="analyze-btn">
+                                <i class="fas fa-play-circle me-2"></i>Analyze Stroke
+                            </button>
+                        </form>
+                    </div>
+                </div>
+                
+                <!-- Requirements -->
+                <div class="card upload-card shadow-sm">
+                    <div class="card-header bg-light text-dark">
+                        <h5 class="mb-0"><i class="fas fa-info-circle me-2"></i>Video Requirements</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="requirements-list">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <ul class="list-unstyled">
+                                        <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Clear view of the player</li>
+                                        <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Good lighting conditions</li>
+                                        <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Stable camera position</li>
+                                    </ul>
+                                </div>
+                                <div class="col-md-6">
+                                    <ul class="list-unstyled">
+                                        <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Minimum 5 seconds duration</li>
+                                        <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Maximum 100MB file size</li>
+                                        <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Supported video formats</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const videoInput = document.getElementById('video');
+        const videoPreview = document.getElementById('video-preview');
+        const analyzeBtn = document.getElementById('analyze-btn');
+        
+        // Basic file input change handler
+        videoInput.addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (file) {
+                console.log("File selected:", file.name, file.size, file.type);
+                
+                // Create video preview
+                const url = URL.createObjectURL(file);
+                videoPreview.innerHTML = `
+                    <video controls class="w-100" style="max-height: 300px;">
+                        <source src="${url}" type="${file.type}">
+                        Your browser does not support the video tag.
+                    </video>
+                    <div class="mt-2">
+                        <strong>File:</strong> ${file.name}<br>
+                        <strong>Size:</strong> ${(file.size / (1024 * 1024)).toFixed(2)} MB
+                    </div>
+                `;
+            }
+        });
+        
+        // Form submission loading state
+        const uploadForm = document.getElementById('upload-form');
+        
+        uploadForm.addEventListener('submit', function() {
+            if (!videoInput.files.length) {
+                alert('Please select a video file first.');
+                return false;
+            }
+            
+            analyzeBtn.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>Analyzing...';
+            analyzeBtn.disabled = true;
+        });
+    });
+</script>
+{% endblock %}

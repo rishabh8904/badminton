@@ -1,0 +1,200 @@
+{% extends "base.html" %}
+{% block title %}Login - Badminton Stroke Detection{% endblock %}
+
+{% block content %}
+<style>
+  :root {
+    --glass-bg: rgba(255, 255, 255, 0.15);
+    --glass-border: rgba(255, 255, 255, 0.2);
+    --text-color: #ffffff;
+    --input-bg: rgba(255, 255, 255, 0.2);
+    --input-focus: rgba(255, 255, 255, 0.35);
+    --btn-bg: #5a67d8;
+    --btn-hover: #434cb1;
+  }
+
+  * { margin:0; padding:0; box-sizing:border-box; }
+
+  .login-wrapper {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #1a2a6c, #b21f1f, #fdbb2d);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Poppins', sans-serif;
+    color: var(--text-color);
+    padding: 1rem;
+  }
+
+  .login-card {
+    background: var(--glass-bg);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid var(--glass-border);
+    border-radius: 24px;
+    width: 100%;
+    max-width: 420px;           /* Slightly wider than before */
+    padding: 2.8rem 2.2rem;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+    text-align: center;
+  }
+
+  .avatar {
+    width: 90px;
+    height: 90px;
+    background: rgba(255,255,255,0.25);
+    border-radius: 50%;
+    margin: 0 auto 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.5rem;
+    color: #fff;
+  }
+
+  .login-title {
+    font-size: 1.9rem;
+    font-weight: 600;
+    margin-bottom: .5rem;
+  }
+
+  .login-subtitle {
+    font-size: .95rem;
+    opacity: .85;
+    margin-bottom: 2rem;
+  }
+
+  .input-group {
+    position: relative;
+    margin-bottom: 1.2rem;
+  }
+
+  .input-group input {
+    width: 100%;
+    padding: .85rem 1rem .85rem 2.8rem;
+    background: var(--input-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: 12px;
+    color: #fff;
+    font-size: .95rem;
+    outline: none;
+    transition: all .3s ease;
+  }
+
+  .input-group input::placeholder {
+    color: #ddd;
+  }
+
+  .input-group input:focus {
+    background: var(--input-focus);
+    border-color: #fff;
+  }
+
+  .input-group .icon {
+    position: absolute;
+    left: .9rem;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 1.1rem;
+    color: #ddd;
+  }
+
+  .options {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+    font-size: .85rem;
+  }
+
+  .options label {
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    color: #eee;
+  }
+
+  .options a {
+    color: #ddd;
+    text-decoration: none;
+  }
+
+  .options a:hover { text-decoration: underline; }
+
+  .btn-login {
+    width: 100%;
+    padding: .9rem;
+    background: var(--btn-bg);
+    border: none;
+    border-radius: 12px;
+    color: #fff;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background .3s ease, transform .2s ease;
+  }
+
+  .btn-login:hover {
+    background: var(--btn-hover);
+    transform: translateY(-2px);
+  }
+
+  .signup-link {
+    margin-top: 1.5rem;
+    font-size: .9rem;
+  }
+
+  .signup-link a {
+    color: #fff;
+    font-weight: 500;
+    text-decoration: underline;
+  }
+</style>
+
+<div class="login-wrapper">
+  <div class="login-card">
+    <!-- Avatar -->
+    <div class="avatar">
+      <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24">
+        <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+      </svg>
+    </div>
+
+    <h1 class="login-title">Welcome Back</h1>
+    <p class="login-subtitle">Sign in to analyze your badminton strokes</p>
+
+    <form method="POST" action="{{ url_for('login') }}">
+      <!-- Username -->
+      <div class="input-group">
+        <input type="text" name="username" placeholder="Username" required autocomplete="username">
+        <span class="icon">
+          <i class="fas fa-user"></i>
+        </span>
+      </div>
+
+      <!-- Password -->
+      <div class="input-group">
+        <input type="password" name="password" placeholder="Password" required autocomplete="current-password">
+        <span class="icon">
+          <i class="fas fa-lock"></i>
+        </span>
+      </div>
+
+      <!-- Options -->
+      <div class="options">
+        <label>
+          <input type="checkbox" name="remember"> Remember me
+        </label>
+        <a href="#">Forgot Password?</a>
+      </div>
+
+      <!-- Submit -->
+      <button type="submit" class="btn-login">LOGIN</button>
+    </form>
+
+    <p class="signup-link">
+      Don't have an account? <a href="{{ url_for('register') }}">Sign up here</a>
+    </p>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,179 @@
+{% extends "base.html" %}
+{% block title %}Register - Badminton Stroke Detection{% endblock %}
+
+{% block content %}
+<style>
+  /* Full-page background */
+  .register-page {
+    min-height: 100vh;
+    background: url('{{ url_for("static", filename="images/Screenshot 2025-11-03 121145.png") }}') ;
+    background-size: cover;
+    background-position: center;
+    padding-top: 5rem;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  }
+
+  .register-page > .container {
+    position: relative;
+    z-index: 2;
+  }
+
+  /* GLASS-MORPHISM CARD */
+  .register-card {
+    background: rgba(255, 255, 255, 0.45);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 18px;
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.18);
+    transition: transform 0.2s ease;
+  }
+
+  .register-card:hover {
+    transform: translateY(-4px);
+  }
+
+  .register-card .form-label,
+  .register-card .text-muted,
+  .register-card p,
+  .register-card a {
+    color: #2c3e50 !important;
+    font-weight: 500;
+  }
+
+  .register-card h2 {
+    color: #1a3a6e !important;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+  }
+
+  .register-logo {
+    width: 80px;
+    height: 80px;
+    object-fit: contain;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    margin-bottom: 1.2rem;
+    border: 2px solid rgba(255, 255, 255, 0.6);
+  }
+
+  .input-group-text {
+    background: rgba(255, 255, 255, 0.7);
+    border: none;
+    color: #495057;
+  }
+
+  .form-control {
+    background: rgba(255, 255, 255, 0.85);
+    border: none;
+    color: #2c3e50;
+  }
+
+  .form-control:focus {
+    background: white;
+    box-shadow: 0 0 0 0.2rem rgba(13, 110, 253, 0.25);
+  }
+
+  .btn-primary {
+    background: linear-gradient(45deg, #0d6efd, #0a58ca);
+    border: none;
+    font-weight: 600;
+    border-radius: 50px;
+    padding: 0.75rem;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 12px rgba(13, 110, 253, 0.3);
+  }
+
+  .btn-primary:hover {
+    background: linear-gradient(45deg, #0a58ca, #0946a6);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(13, 110, 253, 0.4);
+  }
+
+  .form-check-label a {
+    color: #0d6efd;
+    text-decoration: underline;
+  }
+
+  .text-center a {
+    color: #0d6efd;
+    font-weight: 600;
+  }
+
+  .text-center a:hover {
+    color: #0a58ca;
+  }
+</style>
+
+<div class="register-page">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-md-7 col-lg-6">
+        <div class="register-card p-5 shadow">
+          <div class="text-center mb-4">
+            <img src="{{ url_for('static', filename='images/register.jpg') }}"
+                 alt="Badminton Stroke Detection"
+                 class="register-logo">
+            <h2 class="mt-2">Create Your Account</h2>
+            <p class="text-muted">Join our community to analyze and improve your badminton strokes</p>
+          </div>
+          
+          <form method="POST" action="{{ url_for('register') }}">
+            <div class="row g-3">
+              <div class="col-md-6">
+                <label for="username" class="form-label">Username</label>
+                <div class="input-group">
+                  <span class="input-group-text"><i class="fas fa-user"></i></span>
+                  <input type="text" class="form-control" id="username" name="username" required>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <label for="email" class="form-label">Email</label>
+                <div class="input-group">
+                  <span class="input-group-text"><i class="fas fa-envelope"></i></span>
+                  <input type="email" class="form-control" id="email" name="email" required>
+                </div>
+              </div>
+            </div>
+            
+            <div class="row g-3 mt-2">
+              <div class="col-md-6">
+                <label for="password" class="form-label">Password</label>
+                <div class="input-group">
+                  <span class="input-group-text"><i class="fas fa-lock"></i></span>
+                  <input type="password" class="form-control" id="password" name="password" required>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <label for="confirm_password" class="form-label">Confirm Password</label>
+                <div class="input-group">
+                  <span class="input-group-text"><i class="fas fa-lock"></i></span>
+                  <input type="password" class="form-control" id="confirm_password" name="confirm_password" required>
+                </div>
+              </div>
+            </div>
+            
+            <div class="mt-3 form-check">
+              <input type="checkbox" class="form-check-input" id="terms" required>
+              <label class="form-check-label" for="terms">
+                I agree to the <a href="#" class="text-decoration-none">Terms of Service</a> and 
+                <a href="#" class="text-decoration-none">Privacy Policy</a>
+              </label>
+            </div>
+            
+            <button type="submit" class="btn btn-primary w-100 mt-4 py-2 fw-bold">
+              Create Account
+            </button>
+            
+            <div class="text-center mt-4">
+              <p class="mb-0">Already have an account? 
+                <a href="{{ url_for('login') }}">Sign in here</a>
+              </p>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

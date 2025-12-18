@@ -1,0 +1,195 @@
+{% extends "base.html" %}
+{% block title %}Home - StrokeImpact{% endblock %}
+
+{% block content %}
+
+<!-- HERO SECTION -->
+<section class="hero-section position-relative overflow-hidden">
+    <div class="hero-bg"></div>
+    <div class="container position-relative" style="z-index: 2;">
+        <div class="row align-items-center min-vh-100 py-5">
+            <div class="col-lg-6 text-white">
+                <h1 class="hero-title display-3 fw-bold mb-4 animate__animated animate__fadeInUp">
+                    Revolutionize Your Badminton Game
+                </h1>
+                <p class="hero-subtitle fs-5 mb-4 animate__animated animate__fadeInUp" style="animation-delay: 0.2s;">
+                    AI-powered stroke analysis to improve your technique and performance
+                </p>
+                <div class="hero-buttons animate__animated animate__fadeInUp" style="animation-delay: 0.4s;">
+                    {% if session.user_id %}
+                    <a href="{{ url_for('prediction') }}" class="btn btn-primary btn-lg px-5 py-3 me-3 shadow-lg">
+                        <i class="fas fa-play-circle me-2"></i>Analyze Stroke
+                    </a>
+                    {% else %}
+                    <a href="{{ url_for('register') }}" class="btn btn-primary btn-lg px-5 py-3 me-3 shadow-lg">
+                        <i class="fas fa-user-plus me-2"></i>Get Started
+                    </a>
+                    <a href="{{ url_for('about') }}" class="btn btn-outline-light btn-lg px-5 py-3 shadow-lg">
+                        <i class="fas fa-info-circle me-2"></i>Learn More
+                    </a>
+                    {% endif %}
+                </div>
+            </div>
+            <div class="col-lg-6 text-center">
+                <div class="hero-image-wrapper p-4">
+                    <img src="{{ url_for('static', filename='images/image2.jpg') }}" 
+                         alt="Badminton Player in Action" 
+                         class="hero-img img-fluid rounded-4 shadow-lg">
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FEATURES -->
+<section class="features-section py-5">
+    <div class="container">
+        <div class="row text-center mb-5">
+            <div class="col">
+                <h2 class="section-title">How It Works</h2>
+                <p class="section-subtitle">Upload your badminton video and get instant stroke analysis</p>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-4 mb-4">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-upload"></i>
+                    </div>
+                    <h3>Upload Video</h3>
+                    <p>Record your badminton strokes and upload the video to our platform</p>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <h3>AI Analysis</h3>
+                    <p>Our advanced neural network analyzes each frame of your video</p>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-chart-bar"></i>
+                    </div>
+                    <h3>Get Results</h3>
+                    <p>Receive detailed classification of your stroke type with confidence scores</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- STROKE TYPES -->
+<section class="stroke-types-section py-6 bg-light">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="section-title display-5 fw-bold">6 Stroke Types Detected</h2>
+            <p class="section-subtitle text-muted fs-5">Precision classification for every shot</p>
+        </div>
+        <div class="row g-4">
+
+            <!-- FOREHAND DRIVE -->
+            <div class="col-md-4 col-sm-6">
+                <div class="stroke-card p-4 h-100 text-center border-0 shadow-sm rounded-4 bg-white">
+                    <div class="stroke-img-wrapper mb-3">
+                        <img src="{{ url_for('static', filename='images/Forehand Drive.svg') }}" 
+                             alt="Forehand Drive" 
+                             class="stroke-img">
+                    </div>
+                    <h4 class="h5 fw-bold">Forehand Drive</h4>
+                    <p class="small text-muted">Quick, flat shot from the side of the body</p>
+                </div>
+            </div>
+
+            <!-- BACKHAND DRIVE -->
+            <div class="col-md-4 col-sm-6">
+                <div class="stroke-card p-4 h-100 text-center border-0 shadow-sm rounded-4 bg-white">
+                    <div class="stroke-img-wrapper mb-3">
+                        <img src="{{ url_for('static', filename='images/Backhand Drive.jpg') }}" 
+                             alt="Backhand Drive" 
+                             class="stroke-img">
+                    </div>
+                    <h4 class="h5 fw-bold">Backhand Drive</h4>
+                    <p class="small text-muted">Aggressive shot with back of hand facing net</p>
+                </div>
+            </div>
+
+            <!-- FOREHAND CLEAR -->
+            <div class="col-md-4 col-sm-6">
+                <div class="stroke-card p-4 h-100 text-center border-0 shadow-sm rounded-4 bg-white">
+                    <div class="stroke-img-wrapper mb-3">
+                        <img src="{{ url_for('static', filename='images/Forehand Clear.jpg') }}" 
+                             alt="Forehand Clear" 
+                             class="stroke-img">
+                    </div>
+                    <h4 class="h5 fw-bold">Forehand Clear</h4>
+                    <p class="small text-muted">High, deep shot to the back of the court</p>
+                </div>
+            </div>
+
+            <!-- FOREHAND LIFT -->
+            <div class="col-md-4 col-sm-6">
+                <div class="stroke-card p-4 h-100 text-center border-0 shadow-sm rounded-4 bg-white">
+                    <div class="stroke-img-wrapper mb-3">
+                        <img src="{{ url_for('static', filename='images/Forehand Lift.jpg') }}" 
+                             alt="Forehand Lift" 
+                             class="stroke-img">
+                    </div>
+                    <h4 class="h5 fw-bold">Forehand Lift</h4>
+                    <p class="small text-muted">Defensive underhand lift to clear the shuttle</p>
+                </div>
+            </div>
+
+            <!-- FOREHAND NET SHOT -->
+            <div class="col-md-4 col-sm-6">
+                <div class="stroke-card p-4 h-100 text-center border-0 shadow-sm rounded-4 bg-white">
+                    <div class="stroke-img-wrapper mb-3">
+                        <img src="{{ url_for('static', filename='images/Forehand Net Shot.jpg') }}" 
+                             alt="Forehand Net Shot" 
+                             class="stroke-img">
+                    </div>
+                    <h4 class="h5 fw-bold">Forehand Net Shot</h4>
+                    <p class="small text-muted">Soft, precise shot just over the net</p>
+                </div>
+            </div>
+
+            <!-- BACKHAND NET SHOT -->
+            <div class="col-md-4 col-sm-6">
+                <div class="stroke-card p-4 h-100 text-center border-0 shadow-sm rounded-4 bg-white">
+                    <div class="stroke-img-wrapper mb-3">
+                        <img src="{{ url_for('static', filename='images/Backhand Net Shot.jpg') }}" 
+                             alt="Backhand Net Shot" 
+                             class="stroke-img">
+                    </div>
+                    <h4 class="h5 fw-bold">Backhand Net Shot</h4>
+                    <p class="small text-muted">Delicate backhand touch near the net</p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section py-6 text-center bg-gradient-primary text-white">
+    <div class="container">
+        <h2 class="display-5 fw-bold mb-4">Ready to Level Up?</h2>
+        <p class="lead mb-4">Join thousands of players improving with AI</p>
+        {% if session.user_id %}
+        <a href="{{ url_for('prediction') }}" class="btn btn-light btn-lg px-5 py-3 shadow-lg">
+            <i class="fas fa-play-circle me-2"></i>Analyze Now
+        </a>
+        {% else %}
+        <a href="{{ url_for('register') }}" class="btn btn-light btn-lg px-5 py-3 me-3 shadow-lg">
+            <i class="fas fa-user-plus me-2"></i>Start Free
+        </a>
+        <a href="{{ url_for('login') }}" class="btn btn-outline-light btn-lg px-5 py-3 shadow-lg">
+            <i class="fas fa-sign-in-alt me-2"></i>Login
+        </a>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}
